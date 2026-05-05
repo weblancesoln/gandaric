@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="4-Day Realtor's Inspection Challenge — Live site training with Dr. Stephen Akintayo. Gtext & Associates." />
+  <title>4-Day Realtor's Inspection Challenge | Gtext & Associates</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --red: #c41e2a;
+      --red-dark: #9a1620;
+      --red-glow: rgba(196, 30, 42, 0.45);
+      --gold: #c9a227;
+      --gold-light: #e8d48b;
+      --black: #0d0d0d;
+      --paper: #faf8f5;
+      --muted: #5c5652;
+      --white: #ffffff;
+      --green-tint: rgba(34, 88, 52, 0.12);
+      --radius: 14px;
+      --shadow: 0 24px 64px rgba(13, 13, 13, 0.18);
+      --font: "DM Sans", system-ui, sans-serif;
+      --display: "Bebas Neue", Impact, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      font-size: 17px;
+      line-height: 1.55;
+      color: var(--black);
+      background: var(--paper);
+      overflow-x: hidden;
+    }
+
+    .bg-mesh {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(ellipse 120% 80% at 10% -10%, var(--green-tint), transparent 50%),
+        radial-gradient(ellipse 80% 60% at 100% 20%, rgba(201, 162, 39, 0.08), transparent 45%),
+        radial-gradient(ellipse 70% 50% at 50% 100%, rgba(196, 30, 42, 0.06), transparent 50%),
+        linear-gradient(180deg, #f5f2ec 0%, #ebe6dc 100%);
+    }
+
+    .grain {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      opacity: 0.04;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .wrap {
+      width: min(1180px, 100% - 40px);
+      margin-inline: auto;
+    }
+
+    /* Header */
+    header {
+      padding: 20px 0 8px;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--black);
+    }
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, var(--red), var(--red-dark));
+      display: grid;
+      place-items: center;
+      color: var(--white);
+      font-weight: 800;
+      font-size: 1.35rem;
+      box-shadow: 0 8px 24px var(--red-glow);
+    }
+    .brand-text {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-text span {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+    .anniversary {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px 8px 10px;
+      background: linear-gradient(135deg, #2a2418 0%, #1a1610 100%);
+      border: 2px solid var(--gold);
+      border-radius: 999px;
+      box-shadow: 0 4px 20px rgba(201, 162, 39, 0.25);
+    }
+    .anniversary-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: conic-gradient(from 210deg, var(--gold-light), var(--gold), #8b6914, var(--gold-light));
+      display: grid;
+      place-items: center;
+      font-size: 0.65rem;
+      font-weight: 800;
+      color: var(--black);
+      line-height: 1.1;
+      text-align: center;
+    }
+    .anniversary p {
+      margin: 0;
+      font-size: 0.72rem;
+      color: var(--gold-light);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 32px 0 56px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+    }
+
+    .hero-copy .ribbon {
+      display: inline-block;
+      background: var(--red);
+      color: var(--white);
+      padding: 10px 20px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      box-shadow: 4px 4px 0 var(--black);
+    }
+    .hero-copy h1 {
+      font-family: var(--display);
+      font-size: clamp(3.2rem, 8vw, 5.5rem);
+      line-height: 0.95;
+      margin: 0 0 12px;
+      letter-spacing: 0.02em;
+      color: var(--black);
+    }
+    .hero-copy .with {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin: 0 0 6px;
+    }
+    .hero-copy .with em {
+      font-style: normal;
+      color: var(--red);
+    }
+    .hero-copy .limit {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin: 0 0 28px;
+    }
+
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .stat-pill {
+      background: var(--white);
+      border: 1px solid rgba(13, 13, 13, 0.08);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+    }
+    .stat-pill strong {
+      display: block;
+      font-family: var(--display);
+      font-size: 1.75rem;
+      color: var(--red);
+      line-height: 1;
+    }
+    .stat-pill span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 26px;
+      border-radius: 999px;
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary {
+      background: linear-gradient(180deg, var(--red) 0%, var(--red-dark) 100%);
+      color: var(--white);
+      box-shadow: 0 12px 32px var(--red-glow);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 40px var(--red-glow);
+    }
+    .btn-ghost {
+      background: var(--white);
+      color: var(--black);
+      border: 2px solid var(--black);
+    }
+    .btn-ghost:hover { transform: translateY(-2px); }
+
+    .free-badge {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #2a2a2a, #0d0d0d);
+      border: 4px solid var(--gold);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.2;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-visual {
+      position: relative;
+    }
+    .hero-visual::before {
+      content: "";
+      position: absolute;
+      inset: -8% -6%;
+      background: linear-gradient(135deg, var(--red-glow), transparent 60%);
+      border-radius: 24px;
+      z-index: 0;
+    }
+    .flyer-frame {
+      position: relative;
+      z-index: 1;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow), 0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+      transform: rotate(-1.5deg);
+      transition: transform 0.4s ease;
+    }
+    .flyer-frame:hover { transform: rotate(0deg) scale(1.01); }
+    .flyer-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      vertical-align: middle;
+    }
+
+    .prize-float {
+      position: absolute;
+      bottom: 8%;
+      right: -4%;
+      z-index: 2;
+      max-width: min(280px, 85%);
+      background: linear-gradient(160deg, var(--red) 0%, #8f1420 100%);
+      color: var(--white);
+      padding: 18px 20px;
+      border-radius: 12px;
+      transform: rotate(4deg);
+      box-shadow: 12px 16px 40px rgba(0, 0, 0, 0.35);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+    }
+    .prize-float strong {
+      display: block;
+      font-size: 1rem;
+      line-height: 1.35;
+      color: var(--gold-light);
+    }
+    .prize-float span {
+      font-size: 0.85rem;
+      opacity: 0.95;
+    }
+    @media (max-width: 960px) {
+      .prize-float {
+        position: relative;
+        right: auto;
+        bottom: auto;
+        transform: none;
+        margin-top: 20px;
+        max-width: 100%;
+      }
+    }
+
+    /* Locations */
+    .section {
+      padding: 48px 0;
+    }
+    .section-title {
+      font-family: var(--display);
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      margin: 0 0 8px;
+      color: var(--red);
+      letter-spacing: 0.03em;
+    }
+    .section-lead {
+      margin: 0 0 32px;
+      color: var(--muted);
+      max-width: 560px;
+    }
+
+    .locations {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .loc-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 24px;
+      border: 1px solid rgba(13, 13, 13, 0.06);
+      box-shadow: 0 8px 32px rgba(13, 13, 13, 0.06);
+      position: relative;
+      overflow: hidden;
+    }
+    .loc-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(180deg, var(--red), var(--gold));
+    }
+    .loc-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+    .loc-card time {
+      display: block;
+      font-weight: 600;
+      color: var(--red);
+      font-size: 0.92rem;
+    }
+    .loc-num {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      font-family: var(--display);
+      font-size: 2rem;
+      color: rgba(196, 30, 42, 0.15);
+      line-height: 1;
+    }
+
+    /* Alert banner */
+    .alert {
+      background: linear-gradient(90deg, var(--black) 0%, #2a2420 100%);
+      color: var(--white);
+      padding: 18px 24px;
+      border-radius: var(--radius);
+      margin: 40px 0 0;
+      border-left: 5px solid var(--gold);
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      box-shadow: var(--shadow);
+    }
+    .alert-icon {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--red);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+    .alert p {
+      margin: 0;
+      font-size: 0.98rem;
+    }
+    .alert strong { color: var(--gold-light); }
+
+    /* Form */
+    .form-section {
+      padding: 56px 0 72px;
+    }
+    .form-card {
+      background: var(--white);
+      border-radius: 24px;
+      padding: clamp(28px, 5vw, 48px);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(13, 13, 13, 0.06);
+    }
+    .form-card h2 {
+      font-family: var(--display);
+      font-size: clamp(2rem, 4vw, 2.6rem);
+      margin: 0 0 8px;
+      letter-spacing: 0.02em;
+    }
+    .form-card > p.sub {
+      margin: 0 0 28px;
+      color: var(--muted);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px 24px;
+    }
+    @media (max-width: 640px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.88rem;
+      margin-bottom: 8px;
+      color: var(--black);
+    }
+    label .hint {
+      font-weight: 500;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px solid rgba(13, 13, 13, 0.1);
+      border-radius: 12px;
+      font-family: var(--font);
+      font-size: 1rem;
+      background: var(--paper);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--red);
+      box-shadow: 0 0 0 4px rgba(196, 30, 42, 0.15);
+    }
+    textarea { min-height: 120px; resize: vertical; }
+
+    .full-width { grid-column: 1 / -1; }
+
+    .radio-group,
+    .checkbox-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+    .radio-item,
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .radio-item input,
+    .check-item input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--red);
+      cursor: pointer;
+    }
+
+    .locations-fieldset {
+      border: 2px dashed rgba(196, 30, 42, 0.35);
+      border-radius: 14px;
+      padding: 20px;
+      background: rgba(196, 30, 42, 0.03);
+    }
+    .locations-fieldset legend {
+      font-weight: 700;
+      padding: 0 8px;
+    }
+
+    .submit-wrap {
+      margin-top: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+    .submit-wrap .btn-primary {
+      padding: 16px 36px;
+      font-size: 1.05rem;
+    }
+
+    .form-note {
+      font-size: 0.88rem;
+      color: var(--muted);
+      max-width: 480px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--black);
+      color: var(--white);
+      padding: 40px 0;
+      margin-top: 0;
+    }
+    .footer-reg {
+      background: var(--red);
+      color: var(--white);
+      text-align: center;
+      padding: 16px;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .footer-reg a {
+      color: var(--gold-light);
+      text-decoration: underline;
+      word-break: break-all;
+    }
+    .footer-inner {
+      padding-top: 32px;
+      display: grid;
+      gap: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+    .footer-inner h4 {
+      margin: 0 0 12px;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+    }
+    .footer-inner p,
+    .footer-inner a {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.85);
+      text-decoration: none;
+    }
+    .footer-inner a:hover { color: var(--gold-light); }
+  </style>
+</head>
+<body>
+  <div class="bg-mesh" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#" aria-label="Gtext and Associates home">
+        <span class="brand-mark" aria-hidden="true">a</span>
+        <span class="brand-text">Gtext &amp; Associates <span>Real Estate Excellence</span></span>
+      </a>
+      <div class="anniversary" role="img" aria-label="18th anniversary reward">
+        <span class="anniversary-badge">18</span>
+        <p>Anniversary<br />Reward Edition</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="ribbon">A 4-Day Realtor’s Inspection Challenge</p>
+        <h1>Live Site Training</h1>
+        <p class="with">With <em>Dr. Stephen Akintayo</em></p>
+        <p class="limit">For the first 100 realtors to register — intensive field training at real project sites.</p>
+
+        <div class="stats-row">
+          <div class="stat-pill">
+            <strong>4 Days</strong>
+            <span>Hands-on inspection rounds</span>
+          </div>
+          <div class="stat-pill">
+            <strong>₦18M</strong>
+            <span>Cash &amp; advert gifts (top 18)</span>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#register">Reserve your seat</a>
+          <a class="btn btn-ghost" href="https://www.gtextandassociates.com/ric" target="_blank" rel="noopener noreferrer">Official register link</a>
+          <div class="free-badge" aria-hidden="true">Free<br />Registration</div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="flyer-frame">
+          <img src="assets/flyer.png" alt="Gtext and Associates 4-Day Realtor Inspection Challenge promotional flyer" width="800" height="1131" loading="eager" />
+        </div>
+        <aside class="prize-float">
+          <strong>₦18 Million cash &amp; advert gift</strong>
+          <span>for the 18 best realtors at the end of the challenge.</span>
+        </aside>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="alert" role="status">
+        <span class="alert-icon">100</span>
+        <p><strong>Physical seats are limited.</strong> Only 100 physical participants will join us on site; everyone else will join virtually for the training and inspection. Register early to secure your preferred experience.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="dates">
+    <div class="wrap">
+      <h2 class="section-title">Dates &amp; locations</h2>
+      <p class="section-lead">Pick the routes that work for you — you can select more than one when you register below.</p>
+      <div class="locations">
+        <article class="loc-card">
+          <span class="loc-num">1</span>
+          <h3>Ibadan &amp; Abeokuta</h3>
+          <time datetime="2026-05-16">Saturday, 16th May 2026</time>
+        </article>
+        <article class="loc-card">
+          <span class="loc-num">2</span>
+          <h3>Abuja</h3>
+          <time datetime="2026-05-22">Friday, 22nd May 2026</time>
+        </article>
+        <article class="loc-card">
+          <span class="loc-num">3</span>
+          <h3>Ibeju Lekki</h3>
+          <time datetime="2026-05-24">Sunday, 24th May 2026</time>
+        </article>
+        <article class="loc-card">
+          <span class="loc-num">4</span>
+          <h3>Epe &amp; Ijebu-Ode</h3>
+          <time datetime="2026-05-28">Friday, 28th May 2026</time>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="form-section" id="register">
+    <div class="wrap">
+      <div class="form-card" id="form-card">
+        <div id="registration-form-block">
+          <h2>Registration</h2>
+          <p class="sub">Complete the form below. Our team will contact you with next steps.</p>
+
+          <form id="ric-form" novalidate>
+            <div class="form-grid">
+              <div>
+                <label for="firstname">First name</label>
+                <input id="firstname" name="firstname" type="text" autocomplete="given-name" required />
+              </div>
+              <div>
+                <label for="surname">Surname</label>
+                <input id="surname" name="surname" type="text" autocomplete="family-name" required />
+              </div>
+              <div>
+                <label for="whatsapp">WhatsApp number</label>
+                <input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" placeholder="+234 …" required />
+              </div>
+              <div>
+                <label for="call">Call number</label>
+                <input id="call" name="call" type="tel" autocomplete="tel-national" placeholder="+234 …" required />
+              </div>
+              <div class="full-width">
+                <label for="state">State of residence</label>
+                <select id="state" name="state" required>
+                  <option value="">Select your state</option>
+                  <option>Abia</option>
+                  <option>Adamawa</option>
+                  <option>Akwa Ibom</option>
+                  <option>Anambra</option>
+                  <option>Bauchi</option>
+                  <option>Bayelsa</option>
+                  <option>Benue</option>
+                  <option>Borno</option>
+                  <option>Cross River</option>
+                  <option>Delta</option>
+                  <option>Ebonyi</option>
+                  <option>Edo</option>
+                  <option>Ekiti</option>
+                  <option>Enugu</option>
+                  <option>FCT Abuja</option>
+                  <option>Gombe</option>
+                  <option>Imo</option>
+                  <option>Jigawa</option>
+                  <option>Kaduna</option>
+                  <option>Kano</option>
+                  <option>Katsina</option>
+                  <option>Kebbi</option>
+                  <option>Kogi</option>
+                  <option>Kwara</option>
+                  <option>Lagos</option>
+                  <option>Nasarawa</option>
+                  <option>Niger</option>
+                  <option>Ogun</option>
+                  <option>Ondo</option>
+                  <option>Osun</option>
+                  <option>Oyo</option>
+                  <option>Plateau</option>
+                  <option>Rivers</option>
+                  <option>Sokoto</option>
+                  <option>Taraba</option>
+                  <option>Yobe</option>
+                  <option>Zamfara</option>
+                </select>
+              </div>
+              <div class="full-width">
+                <span id="sold-label">Have you sold before?</span>
+                <div class="radio-group" role="group" aria-labelledby="sold-label">
+                  <label class="radio-item"><input type="radio" name="sold_before" value="yes" required /> Yes</label>
+                  <label class="radio-item"><input type="radio" name="sold_before" value="no" /> No</label>
+                </div>
+              </div>
+              <div>
+                <label for="highest_sale">What is your highest single sale? <span class="hint">(₦ or description)</span></label>
+                <input id="highest_sale" name="highest_sale" type="text" inputmode="decimal" placeholder="e.g. 15,000,000" />
+              </div>
+              <div>
+                <label for="total_sales">What is your total cumulative sales?</label>
+                <input id="total_sales" name="total_sales" type="text" inputmode="decimal" placeholder="e.g. 45,000,000" />
+              </div>
+              <fieldset class="full-width locations-fieldset">
+                <legend>What inspection location are you willing to go? <span class="hint">You can pick more than one.</span></legend>
+                <div class="checkbox-group">
+                  <label class="check-item"><input type="checkbox" name="locations" value="Ibadan and Abeokuta — Sat 16 May 2026" /> Ibadan &amp; Abeokuta</label>
+                  <label class="check-item"><input type="checkbox" name="locations" value="Abuja — Fri 22 May 2026" /> Abuja</label>
+                  <label class="check-item"><input type="checkbox" name="locations" value="Ibeju Lekki — Sun 24 May 2026" /> Ibeju Lekki</label>
+                  <label class="check-item"><input type="checkbox" name="locations" value="Epe and Ijebu-Ode — Fri 28 May 2026" /> Epe &amp; Ijebu-Ode</label>
+                </div>
+              </fieldset>
+              <div>
+                <span id="car-label">Do you have a car?</span>
+                <div class="radio-group" role="group" aria-labelledby="car-label">
+                  <label class="radio-item"><input type="radio" name="has_car" value="yes" required /> Yes</label>
+                  <label class="radio-item"><input type="radio" name="has_car" value="no" /> No</label>
+                </div>
+              </div>
+              <div>
+                <span id="drive-label">Can you drive your client for inspection?</span>
+                <div class="radio-group" role="group" aria-labelledby="drive-label">
+                  <label class="radio-item"><input type="radio" name="can_drive_client" value="yes" required /> Yes</label>
+                  <label class="radio-item"><input type="radio" name="can_drive_client" value="no" /> No</label>
+                </div>
+              </div>
+              <div class="full-width">
+                <label for="comment">Any further comment</label>
+                <textarea id="comment" name="comment" placeholder="Tell us anything else we should know…"></textarea>
+              </div>
+            </div>
+            <div class="submit-wrap">
+              <button type="submit" class="btn btn-primary">Submit registration</button>
+              <p class="form-note">By submitting, you agree to be contacted by Gtext &amp; Associates regarding this programme.</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer-reg">
+    <div class="wrap">To register: <a href="https://www.gtextandassociates.com/ric" target="_blank" rel="noopener noreferrer">www.gtextandassociates.com/ric</a></div>
+  </div>
+  <footer>
+    <div class="wrap footer-inner">
+      <div>
+        <h4>For more inquiries</h4>
+        <p>We are happy to answer questions about schedules, virtual access, and site logistics.</p>
+      </div>
+      <div>
+        <h4>Call / WhatsApp</h4>
+        <p><a href="tel:+2349011174994">+234 901 117 4994</a></p>
+      </div>
+      <div>
+        <h4>Email</h4>
+        <p><a href="mailto:info@gtextandassociates.com">info@gtextandassociates.com</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var form = document.getElementById("ric-form");
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var locs = form.querySelectorAll('input[name="locations"]:checked');
+        if (locs.length === 0) {
+          alert("Please select at least one inspection location you are willing to attend.");
+          return;
+        }
+        var data = new FormData(form);
+        var payload = {};
+        data.forEach(function (v, k) {
+          if (k === "locations") {
+            if (!payload.locations) payload.locations = [];
+            payload.locations.push(v);
+          } else {
+            payload[k] = v;
+          }
+        });
+        console.log("Registration payload (connect to your backend or sheet):", payload);
+
+        var first = (form.querySelector("#firstname") || {}).value;
+        if (first && first.trim()) {
+          sessionStorage.setItem("gtext_ric_firstname", first.trim());
+        }
+        window.location.href = "thank-you.html";
+      });
+    })();
+  </script>
+</body>
+</html>
